@@ -1,1012 +1,462 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Care For Self - Your Journey to Inner Peace</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        /* CSS Variables */
-        :root {
-            --color-black: #000000;
-            --color-dark: #1a1a1a;
-            --color-charcoal: #2d2d2d;
-            --color-gray-dark: #404040;
-            --color-gray: #666666;
-            --color-gray-light: #999999;
-            --color-silver: #cccccc;
-            --color-light-gray: #e6e6e6;
-            --color-white: #ffffff;
-            --color-accent: #DC143C;
-            
-            --bg-hero: linear-gradient(180deg, var(--color-black) 0%, var(--color-dark) 100%);
-            --bg-shadows: linear-gradient(180deg, var(--color-dark) 0%, var(--color-charcoal) 100%);
-            --bg-path: linear-gradient(180deg, var(--color-charcoal) 0%, var(--color-gray-dark) 100%);
-            --bg-healing: linear-gradient(180deg, var(--color-gray-dark) 0%, var(--color-gray) 100%);
-            --bg-growth: linear-gradient(180deg, var(--color-gray) 0%, var(--color-gray-light) 100%);
-            --bg-community: linear-gradient(180deg, var(--color-gray-light) 0%, var(--color-silver) 100%);
-            --bg-sanctuary: linear-gradient(180deg, var(--color-silver) 0%, var(--color-light-gray) 100%);
-            --bg-contact: linear-gradient(180deg, var(--color-light-gray) 0%, var(--color-white) 100%);
-            
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Inter', sans-serif;
-            --spacing-sm: 1rem;
-            --spacing-md: 2rem;
-            --spacing-lg: 3rem;
-            --spacing-xl: 4rem;
-            --spacing-xxl: 6rem;
-            --container-max-width: 1400px;
-            --border-radius: 20px;
-            --transition-fast: 0.3s ease;
-            --transition-medium: 0.6s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-body);
-            line-height: 1.6;
-            color: var(--color-white);
-            overflow-x: hidden;
-            background: var(--color-black);
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        button {
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .container {
-            max-width: var(--container-max-width);
-            margin: 0 auto;
-            padding: 0 var(--spacing-md);
-        }
-
-        /* Navigation */
-        .nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            z-index: 1000;
-            transition: all var(--transition-fast);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .nav.scrolled {
-            background: rgba(0, 0, 0, 0.7);
-        }
-
-        .nav-container {
-            max-width: var(--container-max-width);
-            margin: 0 auto;
-            padding: 0 var(--spacing-md);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .nav-logo span {
-            font-family: var(--font-heading);
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--color-white);
-            letter-spacing: 2px;
-        }
-
-        .nav-list {
-            display: flex;
-            list-style: none;
-            gap: var(--spacing-lg);
-        }
-
-        .nav-link {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            font-weight: 300;
-            letter-spacing: 1px;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            transition: all var(--transition-fast);
-            position: relative;
-            padding: var(--spacing-sm) 0;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--color-white);
-            transform: translateY(-2px);
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-white);
-            transition: width var(--transition-fast);
-        }
-
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: var(--bg-hero);
-            position: relative;
-        }
-
-        .hero-title {
-            font-family: var(--font-heading);
-            font-size: clamp(4rem, 10vw, 8rem);
-            font-weight: 300;
-            color: var(--color-white);
-            margin-bottom: var(--spacing-md);
-            text-shadow: 3px 6px 12px rgba(0, 0, 0, 0.7);
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.3rem, 3.5vw, 2rem);
-            color: var(--color-silver);
-            margin-bottom: var(--spacing-md);
-            font-weight: 300;
-            font-style: italic;
-        }
-
-        .hero-description {
-            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-            color: var(--color-gray-light);
-            max-width: 700px;
-            margin: 0 auto var(--spacing-xl);
-            line-height: 1.8;
-        }
-
-        .cta-button {
-            background: var(--color-white);
-            color: var(--color-black);
-            padding: 18px 50px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all var(--transition-fast);
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
-        }
-
-        /* Section Styles */
-        .section {
-            padding: var(--spacing-xxl) 0;
-            position: relative;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: var(--spacing-xxl);
-        }
-
-        .section-title {
-            font-family: var(--font-heading);
-            font-size: clamp(3rem, 6vw, 5rem);
-            font-weight: 300;
-            margin-bottom: var(--spacing-lg);
-            letter-spacing: 2px;
-        }
-
-        .section-intro {
-            font-size: clamp(1.2rem, 3vw, 1.5rem);
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto;
-            opacity: 0.9;
-        }
-
-        /* Shadows Section */
-        .shadows-section {
-            background: var(--bg-shadows);
-        }
-
-        .shadows-section .section-title {
-            color: var(--color-white);
-        }
-
-        .shadows-section .section-intro {
-            color: var(--color-silver);
-        }
-
-        .shadows-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: var(--spacing-xl);
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .image-container {
-            position: relative;
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            aspect-ratio: 4/5;
-            cursor: pointer;
-            transition: all var(--transition-medium);
-            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.8);
-        }
-
-        .image-container:hover {
-            transform: translateY(-20px);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
-        }
-
-        .image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: all var(--transition-medium);
-        }
-
-        .image-container:hover img {
-            transform: scale(1.1);
-        }
-
-        .image-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
-            color: var(--color-white);
-            padding: var(--spacing-lg);
-            transform: translateY(100%);
-            transition: all var(--transition-fast);
-        }
-
-        .image-container:hover .image-overlay {
-            transform: translateY(0);
-        }
-
-        .image-overlay h3 {
-            font-family: var(--font-heading);
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        /* Path Section */
-        .path-section {
-            background: var(--bg-path);
-        }
-
-        .path-section .section-title {
-            color: var(--color-white);
-            text-align: center;
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .path-section .section-description {
-            color: var(--color-light-gray);
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto var(--spacing-xl);
-            font-size: 1.2rem;
-        }
-
-        .video-showcase {
-            display: flex;
-            justify-content: center;
-            margin-bottom: var(--spacing-xl);
-        }
-
-        .video-container {
-            position: relative;
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            aspect-ratio: 16/9;
-            max-width: 600px;
-            width: 100%;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
-            transition: all var(--transition-medium);
-            cursor: pointer;
-        }
-
-        .video-container:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 35px 100px rgba(0, 0, 0, 0.9);
-        }
-
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .video-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            opacity: 1;
-            transition: all var(--transition-fast);
-        }
-
-        .video-container:hover .video-overlay {
-            opacity: 0.8;
-        }
-
-        .video-container.playing .video-overlay {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .play-button {
-            margin-bottom: var(--spacing-md);
-            transition: all var(--transition-fast);
-        }
-
-        .play-button:hover {
-            transform: scale(1.1);
-        }
-
-        .video-caption {
-            text-align: center;
-            color: var(--color-white);
-        }
-
-        .video-caption h3 {
-            font-family: var(--font-heading);
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-sm);
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-        }
-
-        .video-caption p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
-        }
-
-        /* Healing Section */
-        .healing-section {
-            background: var(--bg-healing);
-        }
-
-        .healing-section .section-title {
-            color: var(--color-white);
-        }
-
-        .healing-section .section-intro {
-            color: var(--color-light-gray);
-        }
-
-        .water-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--spacing-lg);
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .water-item {
-            position: relative;
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            aspect-ratio: 4/3;
-            cursor: pointer;
-            transition: all var(--transition-medium);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-        }
-
-        .water-item:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
-        }
-
-        .water-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: all var(--transition-medium);
-        }
-
-        .water-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .water-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), transparent);
-            color: var(--color-white);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            opacity: 0;
-            transition: all var(--transition-fast);
-            backdrop-filter: blur(5px);
-        }
-
-        .water-item:hover .water-overlay {
-            opacity: 1;
-        }
-
-        .water-overlay h3 {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-sm);
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-        }
-
-        /* Growth Section */
-        .growth-section {
-            background: var(--bg-growth);
-        }
-
-        .growth-section .section-title {
-            color: var(--color-black);
-        }
-
-        .growth-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--spacing-xxl);
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .text-side {
-            padding: var(--spacing-lg);
-        }
-
-        .growth-section .section-description {
-            color: var(--color-charcoal);
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .growth-stats {
-            display: flex;
-            gap: var(--spacing-xl);
-            margin-top: var(--spacing-lg);
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            display: block;
-            font-family: var(--font-heading);
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--color-accent);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-gray);
-        }
-
-        .video-side .video-container {
-            aspect-ratio: 1;
-            max-width: 500px;
-            border-radius: 50%;
-            box-shadow: 0 30px 100px rgba(220, 20, 60, 0.4);
-        }
-
-        .video-side .video-container:hover {
-            box-shadow: 0 40px 120px rgba(220, 20, 60, 0.6);
-        }
-
-        /* Contact Section */
-        .contact-section {
-            background: var(--bg-contact);
-            text-align: center;
-        }
-
-        .contact-section .section-title {
-            color: var(--color-black);
-        }
-
-        .contact-description {
-            font-size: 1.3rem;
-            color: var(--color-charcoal);
-            margin-bottom: var(--spacing-xl);
-            line-height: 1.8;
-        }
-
-        .contact-actions {
-            display: flex;
-            justify-content: center;
-            gap: var(--spacing-md);
-            flex-wrap: wrap;
-        }
-
-        .contact-section .cta-button.secondary {
-            background: transparent;
-            border: 2px solid var(--color-black);
-            color: var(--color-black);
-        }
-
-        .contact-section .cta-button.secondary:hover {
-            background: var(--color-black);
-            color: var(--color-white);
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--color-black);
-            color: var(--color-silver);
-            padding: var(--spacing-xl) 0 var(--spacing-md);
-            text-align: center;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-list {
-                display: none;
-            }
-            
-            .shadows-gallery {
-                grid-template-columns: 1fr;
-                gap: var(--spacing-lg);
-            }
-
-            .growth-content {
-                grid-template-columns: 1fr;
-                gap: var(--spacing-lg);
-                text-align: center;
-            }
-
-            .water-gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .growth-stats {
-                justify-content: center;
-            }
-        }
-    </style>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0C">
+
+  <title>CareForSelf — A Private Digital Sanctuary</title>
+  <meta name="description" content="A premium, membership-based digital retreat for high-functioning individuals seeking structured stillness and intentional restoration.">
+
+  <meta property="og:title" content="CareForSelf — A Private Digital Sanctuary">
+  <meta property="og:description" content="Step away from noise. Return to yourself. Curated monthly retreat themes, guided reflection, private access.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;600;700&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
+
 <body>
-    <!-- Navigation -->
-    <nav class="nav" id="main-nav">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span>Care For Self</span>
-            </div>
-            <ul class="nav-list">
-                <li><a href="#home" class="nav-link active" onclick="scrollToSection('home')">HOME</a></li>
-                <li><a href="#shadows" class="nav-link" onclick="scrollToSection('shadows')">SHADOWS</a></li>
-                <li><a href="#path" class="nav-link" onclick="scrollToSection('path')">THE PATH</a></li>
-                <li><a href="#healing" class="nav-link" onclick="scrollToSection('healing')">HEALING</a></li>
-                <li><a href="#growth" class="nav-link" onclick="scrollToSection('growth')">BLOOM</a></li>
-                <li><a href="#contact" class="nav-link" onclick="scrollToSection('contact')">CONNECT</a></li>
-            </ul>
+  <!-- NAV -->
+  <nav class="nav" id="main-nav" aria-label="Primary">
+    <div class="nav-container">
+      <a class="nav-logo" href="#home" data-scroll="home" aria-label="CareForSelf Home">
+        <span>CareForSelf</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-scroll="home">Home</a></li>
+          <li><a href="#noise" class="nav-link" data-scroll="noise">The Noise</a></li>
+          <li><a href="#retreat" class="nav-link" data-scroll="retreat">The Retreat</a></li>
+          <li><a href="#membership" class="nav-link" data-scroll="membership">Membership</a></li>
+          <li><a href="#film" class="nav-link" data-scroll="film">Film</a></li>
+          <li><a href="#stills" class="nav-link" data-scroll="stills">Stills</a></li>
+          <li><a href="#waitlist" class="nav-link nav-link-cta" data-scroll="waitlist">Request Invitation</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- COMING SOON ANNOUNCEMENT BAR -->
+  <div class="announce" id="announce" role="region" aria-label="Coming soon announcement">
+    <div class="container announce-inner">
+      <span class="announce-pill">Coming Soon</span>
+      <span class="announce-text">The full CareForSelf membership retreat is opening soon.</span>
+      <a class="announce-link" href="#waitlist" data-scroll="waitlist">Request invitation</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="home" class="hero section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">A private digital retreat</p>
+        <h1 class="hero-title">A Private Digital Sanctuary for Intentional Restoration</h1>
+        <p class="hero-subtitle">Step away from noise. Return to yourself.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#waitlist" data-scroll="waitlist">Request Invitation</a>
+          <button class="btn btn-ghost" type="button" data-retreat-open="">
+            Explore Preview
+          </button>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Care For Self</h1>
-            <p class="hero-subtitle">A cinematic journey through wellness</p>
-            <p class="hero-description">
-                Watch your path to healing unfold. From acknowledging shadows to blooming into beauty,
-                experience a transformative visual story of self-discovery and growth.
-            </p>
-            <button class="cta-button" onclick="scrollToSection('shadows')">Begin Your Journey</button>
+        <div class="hero-secondary-actions" id="resumeWrap" hidden="">
+          <button class="btn btn-soft" type="button" data-retreat-open="">Resume Preview</button>
+          <button class="btn btn-link" type="button" id="resetRetreatBtn">Reset</button>
         </div>
-    </section>
 
-    <!-- Shadows Section -->
-    <section id="shadows" class="section shadows-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">In the Shadows</h2>
-                <p class="section-intro">
-                    Every journey begins with acknowledgment. In our darkest moments, 
-                    we find the courage to seek the light.
-                </p>
-            </div>
-            <div class="shadows-gallery">
-                <div class="shadow-item">
-                    <div class="image-container">
-                        <img src="images/shadow-meditation.jpg" alt="Finding stillness in meditation">
-                        <div class="image-overlay">
-                            <h3>Inner Stillness</h3>
-                            <p>Finding peace within the darkness</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="shadow-item">
-                    <div class="image-container">
-                        <img src="images/black-cat.jpg" alt="Embracing mystery and intuition">
-                        <div class="image-overlay">
-                            <h3>Embrace Mystery</h3>
-                            <p>Trust your intuition in unknown territories</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <p class="hero-fineprint">
+          Membership opens soon. Limited access by invitation.
+        </p>
+      </div>
+
+      <div class="hero-media" aria-label="Cinematic brand preview">
+        <div class="media-card">
+          <div class="media-overlay">
+            <span class="media-tag">Brand Film</span>
+            <span class="media-title">Step Away</span>
+          </div>
+
+          <video class="hero-video" id="heroVideo" muted="" playsinline="" preload="metadata" poster="/images/open-doors.jpg">
+            <source src="/videos/open-doors.mp4" type="video/mp4">
+          </video>
+
+          <button class="media-play" id="heroVideoBtn" aria-label="Play brand film preview">
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
         </div>
-    </section>
+      </div>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </header>
 
-    <!-- Path Section with Video -->
-    <section id="path" class="section path-section">
-        <div class="container">
-            <h2 class="section-title">Your Path Opens</h2>
-            <p class="section-description">
-                When we're ready for change, the universe responds. 
-                Watch as new possibilities reveal themselves before you.
-            </p>
-            <div class="video-showcase">
-                <div class="video-container" onclick="playDoorsVideo()">
-                    <video id="doors-video" muted playsinline>
-                        <source src="videos/open-doors.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="video-overlay" id="doors-overlay">
-                        <div class="play-button">
-                            <svg width="50" height="50" viewBox="0 0 50 50">
-                                <circle cx="25" cy="25" r="20" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                                <polygon points="20,15 35,25 20,35" fill="white"/>
-                            </svg>
-                        </div>
-                        <div class="video-caption">
-                            <h3>The Portal Opens</h3>
-                            <p>Step into your transformation</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- THE NOISE -->
+  <section id="noise" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">The Noise</h2>
+        <p class="section-intro">
+          You show up. You deliver. You carry it quietly.<br>
+          And your system is asking for a private exit.
+        </p>
+      </div>
+
+      <div class="grid cards">
+        <article class="card">
+          <h3>High output. Low recovery.</h3>
+          <p>You’re capable—while your capacity is being spent off-screen.</p>
+        </article>
+        <article class="card">
+          <h3>Always “fine.”</h3>
+          <p>Functioning becomes performance. Rest becomes postponed.</p>
+        </article>
+        <article class="card">
+          <h3>Too much input.</h3>
+          <p>You don’t need more content. You need structure—then silence.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERMISSION -->
+  <section id="permission" class="section section-mid">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Permission</h2>
+        <p class="section-intro">
+          You are allowed to pause.<br>
+          Not as a reward—as maintenance.
+        </p>
+      </div>
+
+      <div class="permission-panel">
+        <p class="quote">“Restoration is not indulgence. It’s capacity.”</p>
+        <p class="quote-sub">
+          CareForSelf is built for people who don’t need louder advice—only a quiet, curated structure.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE RETREAT -->
+  <section id="retreat" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">The Retreat Experience</h2>
+        <p class="section-intro">
+          A guided emotional reset—delivered with calm authority.<br>
+          Monthly themes. Structured stillness. Private access.
+        </p>
+      </div>
+
+      <div class="grid retreat-grid">
+        <article class="retreat-item">
+          <div class="retreat-number">01</div>
+          <h3>Arrival</h3>
+          <p>Enter a quieter mode. Minimal prompts. Gentle pacing.</p>
+        </article>
+        <article class="retreat-item">
+          <div class="retreat-number">02</div>
+          <h3>Release</h3>
+          <p>Guided reflection that reduces internal noise without spectacle.</p>
+        </article>
+        <article class="retreat-item">
+          <div class="retreat-number">03</div>
+          <h3>Reset</h3>
+          <p>Short sessions that restore clarity and capacity—consistently.</p>
+        </article>
+        <article class="retreat-item">
+          <div class="retreat-number">04</div>
+          <h3>Return</h3>
+          <p>Leave with a steadier nervous system and a cleaner mind.</p>
+        </article>
+      </div>
+
+      <div class="center-actions">
+        <button class="btn btn-primary" type="button" data-retreat-open="">Explore Preview</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP -->
+  <section id="membership" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Members Receive</h2>
+        <p class="section-intro">A curated monthly retreat—designed to feel limited, refined, and complete.</p>
+      </div>
+
+      <div class="grid membership-grid">
+        <article class="feature">
+          <h3>Monthly Themes</h3>
+          <p>Restoration, Release, Boundaries, Emotional Reset, Inner Clarity.</p>
+        </article>
+        <article class="feature">
+          <h3>Guided Reflection</h3>
+          <p>Premium prompts + templates—minimal, intentional, effective.</p>
+        </article>
+        <article class="feature">
+          <h3>Audio Sessions</h3>
+          <p>Soft guided resets (coming soon). Short. Private. Repeatable.</p>
+        </article>
+        <article class="feature">
+          <h3>Private Access</h3>
+          <p>Member-only content. No feed. No noise. Just the retreat.</p>
+        </article>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <h3>Membership Opening Soon</h3>
+          <p>Join the private waitlist for early access.</p>
         </div>
-    </section>
+        <a class="btn btn-primary" href="#waitlist" data-scroll="waitlist">Request Invitation</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- Healing Section -->
-    <section id="healing" class="section healing-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Healing Waters</h2>
-                <p class="section-intro">
-                    Immerse yourself in the cleansing power of water. 
-                    Let it wash away what no longer serves your highest good.
-                </p>
-            </div>
-            <div class="water-gallery">
-                <div class="water-item">
-                    <img src="images/above-water.jpg" alt="Peaceful moment floating above water">
-                    <div class="water-overlay">
-                        <h3>Surface Serenity</h3>
-                        <p>Finding peace in the present moment</p>
-                    </div>
-                </div>
-                <div class="water-item">
-                    <img src="images/under-water.jpg" alt="Deep underwater meditation">
-                    <div class="water-overlay">
-                        <h3>Depths Within</h3>
-                        <p>Exploring inner consciousness</p>
-                    </div>
-                </div>
-                <div class="water-item">
-                    <img src="images/beach-shore.jpg" alt="Tranquil beach shore">
-                    <div class="water-overlay">
-                        <h3>Shoreline Balance</h3>
-                        <p>Where earth meets water</p>
-                    </div>
-                </div>
-                <div class="water-item">
-                    <img src="images/sun-reflection.jpg" alt="Sun reflecting on water with hope">
-                    <div class="water-overlay">
-                        <h3>Light's Dance</h3>
-                        <p>Hope shimmering on the waters</p>
-                    </div>
-                </div>
-            </div>
+  <!-- BRAND FILM -->
+  <section id="film" class="section section-film">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Step Away</h2>
+        <p class="section-intro">A cinematic reinforcement of the retreat philosophy.</p>
+      </div>
+
+      <div class="film-card">
+        <video id="brandFilm" class="film-video" muted="" playsinline="" preload="metadata" poster="/images/open-doors.jpg">
+          <source src="/videos/open-doors.mp4" type="video/mp4">
+        </video>
+
+        <button class="film-play" id="filmBtn" aria-label="Play brand film">
+          <span class="play-icon play-icon-lg" aria-hidden="true"></span>
+          <span class="film-play-text">Play Film</span>
+        </button>
+      </div>
+
+      <p class="film-note">Autoplay may be blocked by your browser. Click to play.</p>
+    </div>
+  </section>
+
+  <!-- SANCTUARY STILLS -->
+  <section id="stills" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Sanctuary Stills</h2>
+        <p class="section-intro">A quiet visual library. Less selection. More presence.</p>
+      </div>
+
+      <div class="stills-grid">
+        <figure class="still"><img loading="lazy" src="/images/shadow-meditation.jpg" alt="Shadow meditation"></figure>
+        <figure class="still"><img loading="lazy" src="/images/black-cat.jpg" alt="Black cat in low light"></figure>
+        <figure class="still"><img loading="lazy" src="/images/under-water.jpg" alt="Underwater stillness"></figure>
+        <figure class="still"><img loading="lazy" src="/images/above-water.jpg" alt="Above water serenity"></figure>
+        <figure class="still"><img loading="lazy" src="/images/beach-shore.jpg" alt="Beach shore calm"></figure>
+        <figure class="still"><img loading="lazy" src="/images/sun-reflection.jpg" alt="Sun reflection on water"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOOM -->
+  <section id="bloom" class="section section-mid">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Bloom</h2>
+        <p class="section-intro">Quiet growth. Controlled beauty. A return to yourself.</p>
+      </div>
+
+      <div class="bloom-grid">
+        <div class="bloom-copy">
+          <h3 class="bloom-heading">From pressure to presence.</h3>
+          <p class="bloom-text">
+            Not a reinvention. A refinement.
+            The retreat is designed to return you to a steadier baseline—without noise.
+          </p>
+
+          <div class="bloom-stats" aria-label="Bloom indicators">
+            <div class="stat"><span class="stat-num" id="statClarity">0</span><span class="stat-label">Clarity</span></div>
+            <div class="stat"><span class="stat-num" id="statCapacity">0</span><span class="stat-label">Capacity</span></div>
+            <div class="stat"><span class="stat-num" id="statStillness">0</span><span class="stat-label">Stillness</span></div>
+          </div>
+
+          <p class="micro-note" id="bloomVideoStatus" role="status" aria-live="polite"></p>
         </div>
-    </section>
 
-    <!-- Growth Section with Rose Video -->
-    <section id="growth" class="section growth-section">
-        <div class="container">
-            <div class="growth-content">
-                <div class="text-side">
-                    <h2 class="section-title">Bloom Into Beauty</h2>
-                    <p class="section-description">
-                        Like a rose that transforms from darkness to vibrant beauty, 
-                        you too are capable of magnificent transformation. 
-                        Watch yourself bloom.
-                    </p>
-                    <div class="growth-stats">
-                        <div class="stat-item">
-                            <span class="stat-number" id="growth-stat">95</span>
-                            <span class="stat-label">% Growth Potential</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" id="worth-stat">100</span>
-                            <span class="stat-label">% Self Worth</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="video-side">
-                    <div class="video-container" onclick="playRoseVideo()">
-                        <video id="rose-video" muted playsinline>
-                            <source src="videos/red-rose.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <div class="video-overlay" id="rose-overlay">
-                            <div class="play-button">
-                                <svg width="60" height="60" viewBox="0 0 60 60">
-                                    <circle cx="30" cy="30" r="25" fill="rgba(139, 0, 0, 0.2)" stroke="rgba(220, 20, 60, 0.8)" stroke-width="2"/>
-                                    <polygon points="24,18 42,30 24,42" fill="#DC143C"/>
-                                </svg>
-                            </div>
-                            <div class="video-caption">
-                                <h3>Your Transformation</h3>
-                                <p>From shadow to radiant beauty</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="bloom-media">
+          <div class="media-card media-card-round">
+            <video class="bloom-video" id="roseVideo" muted="" playsinline="" preload="metadata" poster="/images/red-rose.jpg">
+              <source src="/videos/red-rose.mp4" type="video/mp4">
+            </video>
+
+            <button class="media-play" id="roseVideoBtn" aria-label="Play bloom film">
+              <span class="play-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist" class="section section-waitlist">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Request Invitation</h2>
+        <p class="section-intro">This is not a content platform.<br>It’s a curated experience.</p>
+      </div>
+
+      <div class="waitlist-panel">
+        <form class="waitlist-form" id="waitlistForm" novalidate="">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" id="waitlistEmail" placeholder="you@domain.com" autocomplete="email" required="">
+          </label>
+
+          <label class="field">
+            <span>Focus (optional)</span>
+            <select name="focus" id="waitlistFocus">
+              <option value="">Select one</option>
+              <option value="Restoration">Restoration</option>
+              <option value="Release">Release</option>
+              <option value="Boundaries">Boundaries</option>
+              <option value="Emotional Reset">Emotional Reset</option>
+              <option value="Inner Clarity">Inner Clarity</option>
+            </select>
+          </label>
+
+          <button class="btn btn-primary btn-full" type="submit">Join Private Waitlist</button>
+
+          <p class="form-note">No spam. No public lists. You’ll only receive opening access.</p>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="waitlist-aside">
+          <div class="aside-card">
+            <h3>Built for high-functioning overwhelm.</h3>
+            <p>For those who don’t need louder advice—just a private structure that restores clarity.</p>
+          </div>
+
+          <div class="aside-card subtle">
+            <h3>Future-ready</h3>
+            <p>Designed to evolve into membership login + Stripe + private content.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> CareForSelf. All rights reserved.</p>
+      <p class="footer-sub">A curated digital retreat experience.</p>
+    </div>
+  </footer>
+
+  <!-- COMING SOON MODAL -->
+  <div class="cs" id="comingSoon" aria-hidden="true">
+    <div class="cs-backdrop" data-cs-close=""></div>
+    <div class="cs-card" role="dialog" aria-modal="true" aria-label="CareForSelf coming soon">
+      <div class="cs-top">
+        <span class="cs-pill">Coming Soon</span>
+        <button class="cs-close" type="button" data-cs-close="" aria-label="Close">✕</button>
+      </div>
+
+      <h2 class="cs-title">The Membership Retreat is Opening Soon.</h2>
+      <p class="cs-sub">
+        CareForSelf is evolving into a premium, invitation-based digital retreat.
+        You can request access now—or explore a limited preview.
+      </p>
+
+      <div class="cs-actions">
+        <button class="btn btn-primary" type="button" data-cs-waitlist="">Request Invitation</button>
+        <button class="btn btn-ghost" type="button" data-cs-preview="">Explore Preview</button>
+      </div>
+
+      <p class="cs-fine">This preview is not the full membership experience.</p>
+    </div>
+  </div>
+
+  <!-- RETREAT MODE OVERLAY (Preview) -->
+  <div class="retreat" id="retreatOverlay" aria-hidden="true">
+    <div class="retreat-backdrop" data-retreat-close=""></div>
+
+    <div class="retreat-shell" role="dialog" aria-modal="true" aria-label="CareForSelf Retreat Preview">
+      <div class="retreat-top">
+        <div class="retreat-brand">
+          <span class="retreat-mark">CareForSelf</span>
+          <span class="retreat-sub">Retreat Preview (v1)</span>
+        </div>
+
+        <button class="retreat-close" type="button" data-retreat-close="" aria-label="Close retreat">✕</button>
+      </div>
+
+      <div class="retreat-progress">
+        <div class="retreat-step-meta">
+          <span class="retreat-step-count" id="retreatStepCount">Step 1 of 6</span>
+          <span class="retreat-step-title" id="retreatStepTitle">Arrival</span>
+        </div>
+        <div class="retreat-bar" aria-hidden="true">
+          <div class="retreat-bar-fill" id="retreatBarFill"></div>
+        </div>
+      </div>
+
+      <div class="retreat-body">
+        <div class="retreat-panel">
+          <p class="retreat-prompt" id="retreatPrompt">Take one slow breath. You are allowed to be here.</p>
+
+          <div class="retreat-timer">
+            <div class="timer-readout" id="timerReadout">03:00</div>
+            <div class="timer-actions">
+              <button class="btn btn-soft btn-small" type="button" id="timerToggleBtn">Start</button>
+              <button class="btn btn-link btn-small" type="button" id="timerResetBtn">Reset</button>
             </div>
-        </div>
-    </section>
+          </div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <h2 class="section-title">Begin Your Cinematic Journey</h2>
-            <p class="contact-description">
-                Ready to watch your own transformation unfold? 
-                Take the first step toward your beautiful becoming.
-            </p>
-            <div class="contact-actions">
-                <button class="cta-button">Start Transformation</button>
-                <button class="cta-button secondary">Explore Journey</button>
+          <label class="retreat-field">
+            <span>Notes (private to this device)</span>
+            <textarea id="retreatNotes" rows="6" placeholder="Write what you need to release. Keep it minimal. Keep it honest."></textarea>
+          </label>
+
+          <div class="retreat-actions">
+            <button class="btn btn-ghost" type="button" id="retreatPrevBtn">Back</button>
+            <div class="retreat-actions-right">
+              <button class="btn btn-soft" type="button" id="retreatSaveBtn">Save</button>
+              <button class="btn btn-primary" type="button" id="retreatNextBtn">Next</button>
             </div>
+          </div>
+
+          <div class="retreat-status" id="retreatStatus" role="status" aria-live="polite"></div>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Care For Self. All rights reserved. Made with love for transformation.</p>
+        <div class="retreat-side">
+          <div class="retreat-side-card">
+            <h3>Monthly theme (preview)</h3>
+            <p id="retreatThemeText">Restoration</p>
+          </div>
+
+          <div class="retreat-side-card subtle">
+            <h3>Export</h3>
+            <p>Download your retreat notes from this device.</p>
+            <button class="btn btn-soft btn-small" type="button" id="exportNotesBtn">Download Notes</button>
+            <button class="btn btn-link btn-small" type="button" id="exportJsonBtn">Download JSON</button>
+          </div>
+
+          <div class="retreat-side-card subtle">
+            <h3>Privacy</h3>
+            <p>Your notes are saved in <strong>localStorage</strong> on this device only.</p>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </div>
 
-    <script>
-        // Simple, direct JavaScript - no modules, no imports
-        
-        function scrollToSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                const navHeight = 80;
-                const targetPosition = section.offsetTop - navHeight;
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-                
-                // Update active nav
-                document.querySelectorAll('.nav-link').forEach(link => {
-                    link.classList.remove('active');
-                });
-                event.target.classList.add('active');
-            }
-        }
+  <script src="/js/app.js" defer=""></script>
 
-        function playDoorsVideo() {
-            const video = document.getElementById('doors-video');
-            const overlay = document.getElementById('doors-overlay');
-            const container = video.closest('.video-container');
-            
-            console.log('Attempting to play doors video...');
-            console.log('Video element:', video);
-            console.log('Video src:', video.src);
-            
-            if (video.paused) {
-                video.play().then(() => {
-                    console.log('Doors video playing successfully!');
-                    container.classList.add('playing');
-                }).catch(error => {
-                    console.error('Error playing doors video:', error);
-                    alert('Could not play doors video. Please check that open-doors.mp4 exists in the videos folder.');
-                });
-            } else {
-                video.pause();
-                container.classList.remove('playing');
-            }
-        }
-
-        function playRoseVideo() {
-            const video = document.getElementById('rose-video');
-            const overlay = document.getElementById('rose-overlay');
-            const container = video.closest('.video-container');
-            
-            console.log('Attempting to play rose video...');
-            console.log('Video element:', video);
-            console.log('Video src:', video.src);
-            
-            if (video.paused) {
-                video.play().then(() => {
-                    console.log('Rose video playing successfully!');
-                    container.classList.add('playing');
-                }).catch(error => {
-                    console.error('Error playing rose video:', error);
-                    alert('Could not play rose video. Please check that red-rose.mp4 exists in the videos folder.');
-                });
-            } else {
-                video.pause();
-                container.classList.remove('playing');
-            }
-        }
-
-        // Auto-play videos when scrolling into view
-        function setupScrollTriggers() {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.5
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        if (entry.target.id === 'path') {
-                            setTimeout(() => {
-                                console.log('Path section in view - attempting to auto-play doors video');
-                                playDoorsVideo();
-                            }, 1000);
-                        } else if (entry.target.id === 'growth') {
-                            setTimeout(() => {
-                                console.log('Growth section in view - attempting to auto-play rose video');
-                                playRoseVideo();
-                            }, 1000);
-                        }
-                    }
-                });
-            }, observerOptions);
-
-            const pathSection = document.getElementById('path');
-            const growthSection = document.getElementById('growth');
-            
-            if (pathSection) observer.observe(pathSection);
-            if (growthSection) observer.observe(growthSection);
-        }
-
-        // Counter animation
-        function animateCounters() {
-            const growthStat = document.getElementById('growth-stat');
-            const worthStat = document.getElementById('worth-stat');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        animateNumber(growthStat, 95);
-                        animateNumber(worthStat, 100);
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.5 });
-            
-            observer.observe(document.getElementById('growth'));
-        }
-
-        function animateNumber(element, target) {
-            let current = 0;
-            const increment = target / 100;
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    current = target;
-                    clearInterval(timer);
-                }
-                element.textContent = Math.floor(current);
-            }, 20);
-        }
-
-        // Navigation scroll effect
-        function updateNavigation() {
-            const nav = document.getElementById('main-nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        }
-
-        // Initialize everything when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('Page loaded - initializing Care For Self...');
-            
-            // Check if videos exist
-            const doorsVideo = document.getElementById('doors-video');
-            const roseVideo = document.getElementById('rose-video');
-            
-            if (doorsVideo) {
-                console.log('Doors video found, src:', doorsVideo.src);
-                doorsVideo.addEventListener('error', function(e) {
-                    console.error('Doors video error:', e);
-                    console.error('Make sure open-doors.mp4 exists in the videos/ folder');
-                });
-                doorsVideo.addEventListener('loadeddata', function() {
-                    console.log('Doors video loaded successfully');
-                });
-            }
-            
-            if (roseVideo) {
-                console.log('Rose video found, src:', roseVideo.src);
-                roseVideo.addEventListener('error', function(e) {
-                    console.error('Rose video error:', e);
-                    console.error('Make sure red-rose.mp4 exists in the videos/ folder');
-                });
-                roseVideo.addEventListener('loadeddata', function() {
-                    console.log('Rose video loaded successfully');
-                });
-            }
-            
-            // Setup all functionality
-            setupScrollTriggers();
-            animateCounters();
-            
-            // Add scroll listener for navigation
-            window.addEventListener('scroll', updateNavigation);
-            
-            console.log('Care For Self initialized successfully!');
-        });
-
-        // Error handling
-        window.addEventListener('error', function(e) {
-            console.error('JavaScript error:', e.error);
-        });
-    </script>
-</body>
-</html>
+</body></html>
